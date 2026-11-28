@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBZ Academy Admin</title>
+<style>
+:root{--g:#0b5a22;--g2:#0e6b29;--gl:#e4f5dc;--gold:#f2b705;--ink:#14221c;--mut:#5b6b62;--line:#cfe5c6;--bg:#f3faf0}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.4 Inter,system-ui,Segoe UI,Roboto,sans-serif;background:linear-gradient(#f3faf0,#dff1d6);color:var(--ink);min-height:100vh}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+header{background:var(--g);border-bottom:4px solid var(--gold);display:flex;align-items:center;gap:14px;padding:8px 16px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;margin-right:auto}
+.brand img,.lg{width:46px;height:46px;border-radius:50%;border:3px solid var(--gold);background:#fff;object-fit:cover;display:grid;place-items:center;color:var(--g);font-weight:800;font-size:13px}
+.brand b{display:block;font:700 19px Georgia,serif}.brand small{color:var(--gold);font-weight:700;letter-spacing:.5px}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav button{background:none;border:0;color:#fff;padding:8px 16px;border-radius:10px 10px 0 0;display:grid;justify-items:center;gap:1px;font-weight:600;font-size:14px;border-bottom:3px solid transparent}
+nav button span{font-size:20px}
+nav button.on{background:var(--g2);border-bottom-color:var(--gold)}
+.adm{position:relative}
+.adm>button{background:var(--g2);color:#fff;border:2px solid #3d9a56;border-radius:30px;padding:8px 16px;font-weight:700}
+.menu{position:absolute;right:0;top:110%;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.18);min-width:170px;padding:6px}
+.menu button{width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:8px;font-weight:600}
+.menu button:hover{background:var(--gl)}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.banner{display:flex;align-items:center;gap:16px;background:linear-gradient(100deg,#e6f7dd,#cdeebf);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.bi{background:var(--g);color:#fff;font-size:30px;width:68px;height:68px;border-radius:18px;display:grid;place-items:center;flex:none}
+.banner h1{font:800 clamp(22px,4vw,34px) Georgia,serif;color:var(--g)}
+.banner p{color:var(--ink)}.banner .mg{margin-left:auto;font-size:44px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.st{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
+.st i{font-style:normal;font-size:30px;background:var(--gl);border-radius:14px;width:54px;height:54px;display:grid;place-items:center;flex:none}
+.st b{font-size:26px;display:block;line-height:1.1}.st small{color:var(--mut)}
+.st.l b{font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:linear-gradient(#fff,#f1faec);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.ch{display:flex;align-items:center;gap:8px}.ch b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{background:var(--gl);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex:none}
+.badge{background:var(--g2);color:#fff;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.cb{display:flex;gap:10px;align-items:center}
+.th{width:92px;height:70px;border-radius:8px;border:1px solid var(--line);background:var(--gl);display:grid;place-items:center;overflow:hidden;flex:none;font-size:22px}
+.th img{width:100%;height:100%;object-fit:cover}
+.ct{min-width:0;font-size:13px}.ct p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 0}
+.msg{background:var(--gl);border-radius:10px;padding:8px 10px;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.done .badge{background:#7a8a80}
+.view{background:#fff;border:1px solid var(--line);border-radius:20px;padding:9px;font-weight:700;color:var(--g)}
+.view:hover{background:var(--gl)}
+.info{margin:14px 4px;color:var(--mut);font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tools input{flex:1;min-width:180px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit}
+.btn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700}
+.btn.o{background:#fff;color:var(--g);border:1px solid var(--g)}.btn.r{background:#b3261e}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th{background:var(--g);color:#fff;text-align:left;padding:10px 12px;position:sticky;top:0}
+td{padding:10px 12px;border-top:1px solid #e3efdd}tr:nth-child(even) td{background:#f6fbf3}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;max-width:520px}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lb{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;width:min(400px,100%);display:grid;gap:12px;box-shadow:0 14px 40px rgba(11,90,34,.15)}
+.lb h2{font:800 24px Georgia,serif;color:var(--g)}
+.lb input{padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit}
+.err{color:#b3261e;font-weight:600;min-height:20px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:14px;z-index:50}
+.md{background:#fff;border-radius:18px;padding:18px;width:min(560px,100%);max-height:90vh;overflow:auto;display:grid;gap:10px}
+.md img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.md .full{white-space:pre-wrap;background:var(--gl);border-radius:10px;padding:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){.banner .mg{display:none}.bi{width:54px;height:54px;font-size:24px}header{padding:8px}}
+</style>
+</head>
+<body>
+
+<div id="login" hidden>
+  <form class="lb" id="lf">
+    <h2>NBZ Academy Admin</h2>
+    <input id="le" type="email" placeholder="Admin email" autocomplete="username" required>
+    <input id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Sign in</button>
+    <div class="err" id="lm"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="brand"><img src="logo.png" alt="" onerror="this.outerHTML='<span class=lg>NBZ</span>'"><div><b>NBZ Academy</b><small>FUE KONTAGORA</small></div></div>
+    <nav id="nav">
+      <button data-v="home"><span>🏠</span>Home</button>
+      <button data-v="feedback"><span>💬</span>Feedback</button>
+      <button data-v="logs"><span>📋</span>Logs</button>
+      <button data-v="settings"><span>⚙️</span>Settings</button>
+    </nav>
+    <div class="adm"><button id="ab">👤 Admin ▾</button><div class="menu" id="am" hidden><button id="so">Sign out</button></div></div>
+  </header>
+  <main id="main"></main>
+</div>
+
+<div class="ov" id="ov" hidden></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var C = window.HUB_CONFIG || {};
+var sb = supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+var D = { fb: [], users: [], pf: {}, saves: 0, urls: {}, err: '' };
+var view = 'home', q = '';
+var TYPES = { course_issue: ['Course Issue', '📖'], bug: ['Report a Bug', '🐞'], suggestion: ['Suggestion', '⭐'],
+              other_issue: ['Other Issue', '❗'], rating: ['Rate Our App', '⭐'], general: ['General', '💬'] };
+var TITLES = {
+  home: ['🏠', 'Dashboard', 'A quick look at the Learning Hub.'],
+  feedback: ['💬', 'Feedback Records', 'View all feedback submitted through the Learning Hub platform.'],
+  logs: ['📋', 'Sign-up Logs', 'Everyone who created an account, with their contact details.'],
+  settings: ['⚙️', 'Settings', 'Admin account and data.']
+};
+function $(s) { return document.querySelector(s); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function fmt(d) {
+  var x = new Date(d);
+  return x.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' • ' +
+         x.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+}
+function show(id) { ['login', 'app'].forEach(function (i) { $('#' + i).hidden = i !== id; }); }
+
+/* ---------- sign in ---------- */
+$('#lf').onsubmit = function (e) {
+  e.preventDefault();
+  $('#lm').textContent = 'Signing in…';
+  sb.auth.signInWithPassword({ email: $('#le').value.trim(), password: $('#lp').value }).then(function (r) {
+    if (r.error) { $('#lm').textContent = r.error.message; return; }
+    enter();
+  });
+};
+function enter() {
+  sb.auth.getSession().then(function (s) {
+    if (!s.data.session) return show('login');
+    sb.rpc('is_admin').then(function (a) {
+      if (a.error || !a.data) {
+        sb.auth.signOut();
+        $('#lm').textContent = 'This account is not the admin account.';
+        return show('login');
+      }
+      show('app');
+      load().then(render);
+    });
+  });
+}
+$('#so').onclick = function () { sb.auth.signOut().then(function () { location.reload(); }); };
+$('#ab').onclick = function (e) { e.stopPropagation(); $('#am').hidden = !$('#am').hidden; };
+document.addEventListener('click', function () { $('#am').hidden = true; });
+
+/* ---------- data ---------- */
+function load() {
+  $('#main').innerHTML = '<p class="info">Loading…</p>';
+  return Promise.all([
+    sb.from('feedback').select('*').order('created_at', { ascending: false }).limit(500),
+    sb.from('profiles').select('*').order('created_at', { ascending: false }).limit(2000),
+    sb.from('user_courses').select('id', { count: 'exact', head: true })
+  ]).then(function (r) {
+    D.err = (r[0].error || r[1].error || {}).message || '';
+    D.fb = r[0].data || [];
+    D.users = r[1].data || [];
+    D.saves = r[2].count || 0;
+    D.pf = {};
+    D.users.forEach(function (u) { D.pf[u.id] = u; });
+    var paths = D.fb.map(function (x) { return x.attachment_path; }).filter(Boolean);
+    D.urls = {};
+    if (!paths.length) return;
+    return sb.storage.from('feedback-attachments').createSignedUrls(paths, 3600).then(function (s) {
+      (s.data || []).forEach(function (x) { if (x.signedUrl) D.urls[x.path] = x.signedUrl; });
+    });
+  });
+}
+
+/* ---------- pages ---------- */
+function stat(icon, n, label, cls) { return '<div class="st ' + (cls || '') + '"><i>' + icon + '</i><div><b>' + n + '</b><small>' + label + '</small></div></div>'; }
+
+function card(x) {
+  var u = D.pf[x.user_id] || {}, t = TYPES[x.kind] || TYPES.general, img = D.urls[x.attachment_path];
+  return '<div class="card ' + (x.status === 'done' ? 'done' : '') + '"><div class="ch"><span class="av">👤</span><b>' + esc(u.full_name || 'Guest') +
+    '</b><span class="badge">' + t[1] + ' ' + t[0] + (x.status === 'done' ? ' ✔' : '') + '</span></div>' +
+    '<div class="cb"><div class="th">' + (img ? '<img src="' + img + '" alt="">' : '🖼️') + '</div><div class="ct"><p>✉️ ' + esc(u.email || '—') +
+    '</p><p>📞 ' + esc(u.phone || '—') + '</p><p>📅 ' + fmt(x.created_at) + '</p></div></div>' +
+    '<div class="msg"><b>Message:</b> ' + esc(x.message) + '</div><button class="view" data-i="' + x.id + '">👁 View Full Feedback</button></div>';
+}
+
+function pageFeedback() {
+  var courses = {};
+  D.fb.forEach(function (x) { if (x.course_id) courses[x.course_id] = 1; });
+  var latest = D.fb[0] ? fmt(D.fb[0].created_at) : '—';
+  return '<div class="stats">' + stat('💬', D.fb.length, 'Total Feedbacks') + stat('📖', Object.keys(courses).length, 'Courses Involved') +
+    stat('✅', D.fb.length, 'Messages Received') + stat('📅', 'Latest Entry', latest, 'l') + '</div>' +
+    (D.fb.length ? '<div class="grid">' + D.fb.map(card).join('') + '</div>' : '<p class="info">No feedback yet.</p>') +
+    '<p class="info">ℹ️ Showing ' + (D.fb.length ? '1 – ' + D.fb.length : 0) + ' of ' + D.fb.length + ' feedbacks</p>';
+}
+
+function pageHome() {
+  var fresh = D.fb.filter(function (x) { return x.status !== 'done'; }).length;
+  return '<div class="stats">' + stat('👥', D.users.length, 'Total Users') + stat('💬', D.fb.length, 'Total Feedbacks') +
+    stat('🆕', fresh, 'Not marked done') + stat('🔖', D.saves, 'Courses Saved') + '</div>' +
+    '<h3 class="info">Latest sign-ups</h3>' + logsTable(D.users.slice(0, 5));
+}
+
+function logsTable(rows) {
+  if (!rows.length) return '<p class="info">Nothing to show.</p>';
+  return '<div class="tw"><table><tr><th>#</th><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Department</th></tr>' +
+    rows.map(function (u, i) {
+      return '<tr><td>' + (i + 1) + '</td><td>' + fmt(u.created_at) + '</td><td>' + esc(u.full_name || '—') + '</td><td>' + esc(u.email || '—') +
+        '</td><td>' + esc(u.phone || '—') + '</td><td>' + esc(u.department || '—') + '</td></tr>';
+    }).join('') + '</table></div>';
+}
+function filtered() {
+  var s = q.toLowerCase();
+  return D.users.filter(function (u) { return !s || [u.full_name, u.email, u.phone, u.department].join(' ').toLowerCase().indexOf(s) >= 0; });
+}
+function pageLogs() {
+  return '<div class="tools"><input id="sq" placeholder="Search name, email, phone or department" value="' + esc(q) + '"><button class="btn" id="csv">Download CSV</button></div>' +
+    '<div id="lt">' + logsTable(filtered()) + '</div><p class="info" id="lc">' + filtered().length + ' of ' + D.users.length + ' accounts</p>';
+}
+function pageSettings() {
+  return '<div class="panel"><div><b>Signed in as</b><br><span id="me">…</span></div><div class="row"><button class="btn" id="rf">Refresh data</button><button class="btn o" id="so2">Sign out</button></div></div>';
+}
+
+function render() {
+  var t = TITLES[view];
+  document.querySelectorAll('#nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === view); });
+  var page = view === 'feedback' ? pageFeedback() : view === 'logs' ? pageLogs() : view === 'settings' ? pageSettings() : pageHome();
+  $('#main').innerHTML = '<div class="banner"><div class="bi">' + t[0] + '</div><div><h1>' + t[1] + '</h1><p>' + t[2] + '</p></div><div class="mg">📣</div></div>' +
+    (D.err ? '<p class="err">Could not load everything: ' + esc(D.err) + '</p>' : '') + page;
+  if (view === 'settings') sb.auth.getUser().then(function (r) { $('#me').textContent = (r.data.user || {}).email || ''; });
+}
+
+/* ---------- actions ---------- */
+$('#nav').onclick = function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  view = b.dataset.v; render();
+};
+$('#main').addEventListener('click', function (e) {
+  var v = e.target.closest('.view'); if (v) return openFb(+v.dataset.i);
+  if (e.target.id === 'csv') return csv();
+  if (e.target.id === 'rf') return load().then(render);
+  if (e.target.id === 'so2') $('#so').click();
+});
+$('#main').addEventListener('input', function (e) {
+  if (e.target.id !== 'sq') return;
+  q = e.target.value;
+  $('#lt').innerHTML = logsTable(filtered());
+  $('#lc').textContent = filtered().length + ' of ' + D.users.length + ' accounts';
+});
+
+function csv() {
+  var rows = [['Date', 'Name', 'Email', 'Phone', 'Department']].concat(filtered().map(function (u) {
+    return [u.created_at, u.full_name, u.email, u.phone, u.department];
+  }));
+  var text = rows.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
+  a.download = 'learning-hub-signups.csv';
+  a.click();
+}
+
+function openFb(id) {
+  var x = D.fb.filter(function (f) { return f.id === id; })[0]; if (!x) return;
+  var u = D.pf[x.user_id] || {}, t = TYPES[x.kind] || TYPES.general, img = D.urls[x.attachment_path];
+  $('#ov').innerHTML = '<div class="md"><div class="ch"><span class="av">👤</span><b>' + esc(u.full_name || 'Guest') + '</b><span class="badge">' + t[1] + ' ' + t[0] + '</span></div>' +
+    '<p>✉️ ' + esc(u.email || '—') + '<br>📞 ' + esc(u.phone || '—') + '<br>📅 ' + fmt(x.created_at) + (x.course_id ? '<br>📖 Course: ' + esc(x.course_id) : '') + '</p>' +
+    '<div class="full">' + esc(x.message) + '</div>' + (img ? '<img src="' + img + '" alt="Screenshot">' : '') +
+    '<div class="row"><button class="btn" id="mk">' + (x.status === 'done' ? 'Reopen' : 'Mark as done') + '</button><button class="btn r" id="dl">Delete</button><button class="btn o" id="cl">Close</button></div></div>';
+  $('#ov').hidden = false;
+  $('#cl').onclick = closeFb;
+  $('#mk').onclick = function () {
+    sb.from('feedback').update({ status: x.status === 'done' ? 'new' : 'done' }).eq('id', id).then(function (r) {
+      if (r.error) return alert(r.error.message);
+      closeFb(); load().then(render);
+    });
+  };
+  $('#dl').onclick = function () {
+    if (!confirm('Delete this feedback for good?')) return;
+    sb.from('feedback').delete().eq('id', id).then(function (r) {
+      if (r.error) return alert(r.error.message);
+      closeFb(); load().then(render);
+    });
+  };
+}
+function closeFb() { $('#ov').hidden = true; $('#ov').innerHTML = ''; }
+$('#ov').onclick = function (e) { if (e.target.id === 'ov') closeFb(); };
+
+enter();
+</script>
+</body>
+</html>
