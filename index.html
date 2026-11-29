@@ -16,7 +16,9 @@ header{background:var(--g);border-bottom:4px solid var(--gold);display:flex;alig
 .brand b{display:block;font:700 19px Georgia,serif}.brand small{color:var(--gold);font-weight:700;letter-spacing:.5px}
 nav{display:flex;gap:2px;overflow-x:auto}
 nav button{background:none;border:0;color:#fff;padding:8px 16px;border-radius:10px 10px 0 0;display:grid;justify-items:center;gap:1px;font-weight:600;font-size:14px;border-bottom:3px solid transparent}
-nav button span{font-size:20px}
+nav button span{display:flex}
+#ab{display:inline-flex;align-items:center;gap:6px}
+svg{flex:none}.badge svg{vertical-align:-2px}.ct svg{color:var(--g);margin-right:6px;vertical-align:-3px}.banner .mg{color:var(--gold)}.st i{color:var(--g)}.av,.th{color:var(--g)}
 nav button.on{background:var(--g2);border-bottom-color:var(--gold)}
 .adm{position:relative}
 .adm>button{background:var(--g2);color:#fff;border:2px solid #3d9a56;border-radius:30px;padding:8px 16px;font-weight:700}
@@ -25,7 +27,7 @@ nav button.on{background:var(--g2);border-bottom-color:var(--gold)}
 .menu button:hover{background:var(--gl)}
 main{max-width:1200px;margin:0 auto;padding:16px}
 .banner{display:flex;align-items:center;gap:16px;background:linear-gradient(100deg,#e6f7dd,#cdeebf);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
-.bi{background:var(--g);color:#fff;font-size:30px;width:68px;height:68px;border-radius:18px;display:grid;place-items:center;flex:none}
+.bi{background:var(--g);color:#fff;width:68px;height:68px;border-radius:18px;display:grid;place-items:center;flex:none}
 .banner h1{font:800 clamp(22px,4vw,34px) Georgia,serif;color:var(--g)}
 .banner p{color:var(--ink)}.banner .mg{margin-left:auto;font-size:44px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
@@ -85,12 +87,12 @@ td{padding:10px 12px;border-top:1px solid #e3efdd}tr:nth-child(even) td{backgrou
   <header>
     <div class="brand"><img src="logo.png" alt="" onerror="this.outerHTML='<span class=lg>NBZ</span>'"><div><b>NBZ Academy</b><small>FUE KONTAGORA</small></div></div>
     <nav id="nav">
-      <button data-v="home"><span>🏠</span>Home</button>
-      <button data-v="feedback"><span>💬</span>Feedback</button>
-      <button data-v="logs"><span>📋</span>Logs</button>
-      <button data-v="settings"><span>⚙️</span>Settings</button>
+      <button data-v="home"><span data-ic="home" data-s="22"></span>Home</button>
+      <button data-v="feedback"><span data-ic="chat" data-s="22"></span>Feedback</button>
+      <button data-v="logs"><span data-ic="list" data-s="22"></span>Logs</button>
+      <button data-v="settings"><span data-ic="gear" data-s="22"></span>Settings</button>
     </nav>
-    <div class="adm"><button id="ab">👤 Admin ▾</button><div class="menu" id="am" hidden><button id="so">Sign out</button></div></div>
+    <div class="adm"><button id="ab"><span data-ic="user" data-s="16"></span> Admin <span data-ic="chev" data-s="12"></span></button><div class="menu" id="am" hidden><button id="so">Sign out</button></div></div>
   </header>
   <main id="main"></main>
 </div>
@@ -104,13 +106,42 @@ var C = window.HUB_CONFIG || {};
 var sb = supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
 var D = { fb: [], users: [], pf: {}, saves: 0, urls: {}, err: '' };
 var view = 'home', q = '';
-var TYPES = { course_issue: ['Course Issue', '📖'], bug: ['Report a Bug', '🐞'], suggestion: ['Suggestion', '⭐'],
-              other_issue: ['Other Issue', '❗'], rating: ['Rate Our App', '⭐'], general: ['General', '💬'] };
+var P = {
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  list: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 11h6M9 15h6"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c2.8 0 4.5 1.8 4.5 4.5"/>',
+  book: '<path d="M3 5c3-1.5 6-1.5 9 1 3-2.5 6-2.5 9-1v14c-3-1.5-6-1.5-9 1-3-2.5-6-2.5-9-1z"/><path d="M12 6v14"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+  mega: '<path d="M3 10v4h4l8 5V5L7 10z"/><path d="M18 9c1.5 1.5 1.5 4.5 0 6"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+  img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+  bug: '<rect x="8" y="8" width="8" height="12" rx="4"/><path d="M9 8a3 3 0 0 1 6 0M3 12h5M16 12h5M4 19l4-2M20 19l-4-2M4 6l4 3M20 6l-4 3"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>'
+};
+function ic(n, s) {
+  s = s || 18;
+  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + P[n] + '</svg>';
+}
+function pd(s) { return String(s || '').replace(/-/g, ' ').replace(/\b\w/g, function (l) { return l.toUpperCase(); }); }
+document.querySelectorAll('[data-ic]').forEach(function (e) { e.innerHTML = ic(e.dataset.ic, +e.dataset.s || 18); });
+var TYPES = { course_issue: ['Course Issue', 'book'], bug: ['Report a Bug', 'bug'], suggestion: ['Suggestion', 'star'],
+              other_issue: ['Other Issue', 'alert'], rating: ['Rate Our App', 'star'], general: ['General', 'chat'] };
 var TITLES = {
-  home: ['🏠', 'Dashboard', 'A quick look at the Learning Hub.'],
-  feedback: ['💬', 'Feedback Records', 'View all feedback submitted through the Learning Hub platform.'],
-  logs: ['📋', 'Sign-up Logs', 'Everyone who created an account, with their contact details.'],
-  settings: ['⚙️', 'Settings', 'Admin account and data.']
+  home: ['home', 'Dashboard', 'A quick look at the Learning Hub.'],
+  feedback: ['chat', 'Feedback Records', 'View all feedback submitted through the Learning Hub platform.'],
+  logs: ['list', 'Sign-up Logs', 'Everyone who created an account, with their contact details.'],
+  settings: ['gear', 'Settings', 'Admin account and data.']
 };
 function $(s) { return document.querySelector(s); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -172,31 +203,31 @@ function load() {
 }
 
 /* ---------- pages ---------- */
-function stat(icon, n, label, cls) { return '<div class="st ' + (cls || '') + '"><i>' + icon + '</i><div><b>' + n + '</b><small>' + label + '</small></div></div>'; }
+function stat(icon, n, label, cls) { return '<div class="st ' + (cls || '') + '"><i>' + ic(icon, 28) + '</i><div><b>' + n + '</b><small>' + label + '</small></div></div>'; }
 
 function card(x) {
   var u = D.pf[x.user_id] || {}, t = TYPES[x.kind] || TYPES.general, img = D.urls[x.attachment_path];
-  return '<div class="card ' + (x.status === 'done' ? 'done' : '') + '"><div class="ch"><span class="av">👤</span><b>' + esc(u.full_name || 'Guest') +
-    '</b><span class="badge">' + t[1] + ' ' + t[0] + (x.status === 'done' ? ' ✔' : '') + '</span></div>' +
-    '<div class="cb"><div class="th">' + (img ? '<img src="' + img + '" alt="">' : '🖼️') + '</div><div class="ct"><p>✉️ ' + esc(u.email || '—') +
-    '</p><p>📞 ' + esc(u.phone || '—') + '</p><p>📅 ' + fmt(x.created_at) + '</p></div></div>' +
-    '<div class="msg"><b>Message:</b> ' + esc(x.message) + '</div><button class="view" data-i="' + x.id + '">👁 View Full Feedback</button></div>';
+  return '<div class="card ' + (x.status === 'done' ? 'done' : '') + '"><div class="ch"><span class="av">' + ic('user', 18) + '</span><b>' + esc(u.full_name || 'Guest') +
+    '</b><span class="badge">' + ic(t[1], 13) + ' ' + t[0] + (x.status === 'done' ? ' ' + ic('check', 13) : '') + '</span></div>' +
+    '<div class="cb"><div class="th">' + (img ? '<img src="' + img + '" alt="">' : ic('img', 26)) + '</div><div class="ct"><p>' + ic('mail', 14) + esc(u.email || '—') +
+    '</p><p>' + ic('phone', 14) + esc(u.phone || '—') + '</p><p>' + ic('cal', 14) + fmt(x.created_at) + '</p></div></div>' +
+    '<div class="msg"><b>Message:</b> ' + esc(x.message) + '</div><button class="view" data-i="' + x.id + '">' + ic('eye', 16) + ' View Full Feedback</button></div>';
 }
 
 function pageFeedback() {
   var courses = {};
   D.fb.forEach(function (x) { if (x.course_id) courses[x.course_id] = 1; });
   var latest = D.fb[0] ? fmt(D.fb[0].created_at) : '—';
-  return '<div class="stats">' + stat('💬', D.fb.length, 'Total Feedbacks') + stat('📖', Object.keys(courses).length, 'Courses Involved') +
-    stat('✅', D.fb.length, 'Messages Received') + stat('📅', 'Latest Entry', latest, 'l') + '</div>' +
+  return '<div class="stats">' + stat('chat', D.fb.length, 'Total Feedbacks') + stat('book', Object.keys(courses).length, 'Courses Involved') +
+    stat('check', D.fb.length, 'Messages Received') + stat('cal', 'Latest Entry', latest, 'l') + '</div>' +
     (D.fb.length ? '<div class="grid">' + D.fb.map(card).join('') + '</div>' : '<p class="info">No feedback yet.</p>') +
-    '<p class="info">ℹ️ Showing ' + (D.fb.length ? '1 – ' + D.fb.length : 0) + ' of ' + D.fb.length + ' feedbacks</p>';
+    '<p class="info">' + ic('info', 16) + ' Showing ' + (D.fb.length ? '1 – ' + D.fb.length : 0) + ' of ' + D.fb.length + ' feedbacks</p>';
 }
 
 function pageHome() {
   var fresh = D.fb.filter(function (x) { return x.status !== 'done'; }).length;
-  return '<div class="stats">' + stat('👥', D.users.length, 'Total Users') + stat('💬', D.fb.length, 'Total Feedbacks') +
-    stat('🆕', fresh, 'Not marked done') + stat('🔖', D.saves, 'Courses Saved') + '</div>' +
+  return '<div class="stats">' + stat('users', D.users.length, 'Total Users') + stat('chat', D.fb.length, 'Total Feedbacks') +
+    stat('spark', fresh, 'Not marked done') + stat('bookmark', D.saves, 'Courses Saved') + '</div>' +
     '<h3 class="info">Latest sign-ups</h3>' + logsTable(D.users.slice(0, 5));
 }
 
@@ -205,12 +236,12 @@ function logsTable(rows) {
   return '<div class="tw"><table><tr><th>#</th><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Department</th></tr>' +
     rows.map(function (u, i) {
       return '<tr><td>' + (i + 1) + '</td><td>' + fmt(u.created_at) + '</td><td>' + esc(u.full_name || '—') + '</td><td>' + esc(u.email || '—') +
-        '</td><td>' + esc(u.phone || '—') + '</td><td>' + esc(u.department || '—') + '</td></tr>';
+        '</td><td>' + esc(u.phone || '—') + '</td><td>' + esc(pd(u.department) || '—') + '</td></tr>';
     }).join('') + '</table></div>';
 }
 function filtered() {
   var s = q.toLowerCase();
-  return D.users.filter(function (u) { return !s || [u.full_name, u.email, u.phone, u.department].join(' ').toLowerCase().indexOf(s) >= 0; });
+  return D.users.filter(function (u) { return !s || [u.full_name, u.email, u.phone, pd(u.department)].join(' ').toLowerCase().indexOf(s) >= 0; });
 }
 function pageLogs() {
   return '<div class="tools"><input id="sq" placeholder="Search name, email, phone or department" value="' + esc(q) + '"><button class="btn" id="csv">Download CSV</button></div>' +
@@ -224,7 +255,7 @@ function render() {
   var t = TITLES[view];
   document.querySelectorAll('#nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === view); });
   var page = view === 'feedback' ? pageFeedback() : view === 'logs' ? pageLogs() : view === 'settings' ? pageSettings() : pageHome();
-  $('#main').innerHTML = '<div class="banner"><div class="bi">' + t[0] + '</div><div><h1>' + t[1] + '</h1><p>' + t[2] + '</p></div><div class="mg">📣</div></div>' +
+  $('#main').innerHTML = '<div class="banner"><div class="bi">' + ic(t[0], 32) + '</div><div><h1>' + t[1] + '</h1><p>' + t[2] + '</p></div><div class="mg">' + ic('mega', 44) + '</div></div>' +
     (D.err ? '<p class="err">Could not load everything: ' + esc(D.err) + '</p>' : '') + page;
   if (view === 'settings') sb.auth.getUser().then(function (r) { $('#me').textContent = (r.data.user || {}).email || ''; });
 }
@@ -249,7 +280,7 @@ $('#main').addEventListener('input', function (e) {
 
 function csv() {
   var rows = [['Date', 'Name', 'Email', 'Phone', 'Department']].concat(filtered().map(function (u) {
-    return [u.created_at, u.full_name, u.email, u.phone, u.department];
+    return [u.created_at, u.full_name, u.email, u.phone, pd(u.department)];
   }));
   var text = rows.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
   var a = document.createElement('a');
@@ -261,8 +292,8 @@ function csv() {
 function openFb(id) {
   var x = D.fb.filter(function (f) { return f.id === id; })[0]; if (!x) return;
   var u = D.pf[x.user_id] || {}, t = TYPES[x.kind] || TYPES.general, img = D.urls[x.attachment_path];
-  $('#ov').innerHTML = '<div class="md"><div class="ch"><span class="av">👤</span><b>' + esc(u.full_name || 'Guest') + '</b><span class="badge">' + t[1] + ' ' + t[0] + '</span></div>' +
-    '<p>✉️ ' + esc(u.email || '—') + '<br>📞 ' + esc(u.phone || '—') + '<br>📅 ' + fmt(x.created_at) + (x.course_id ? '<br>📖 Course: ' + esc(x.course_id) : '') + '</p>' +
+  $('#ov').innerHTML = '<div class="md"><div class="ch"><span class="av">' + ic('user', 18) + '</span><b>' + esc(u.full_name || 'Guest') + '</b><span class="badge">' + ic(t[1], 13) + ' ' + t[0] + '</span></div>' +
+    '<p class="ct">' + ic('mail', 14) + esc(u.email || '—') + '<br>' + ic('phone', 14) + esc(u.phone || '—') + '<br>' + ic('cal', 14) + fmt(x.created_at) + (x.course_id ? '<br>' + ic('book', 14) + 'Course: ' + esc(x.course_id) : '') + '</p>' +
     '<div class="full">' + esc(x.message) + '</div>' + (img ? '<img src="' + img + '" alt="Screenshot">' : '') +
     '<div class="row"><button class="btn" id="mk">' + (x.status === 'done' ? 'Reopen' : 'Mark as done') + '</button><button class="btn r" id="dl">Delete</button><button class="btn o" id="cl">Close</button></div></div>';
   $('#ov').hidden = false;
